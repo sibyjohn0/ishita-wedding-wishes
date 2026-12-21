@@ -155,6 +155,23 @@
       opacity: 1;
       transform: translateY(0);
     }
+  
+    /* A quieter, more personal print-editorial treatment */
+    body { background: #f3f0e8 !important; color: #20201d !important; }
+    .paper-texture { background-image: none !important; }
+    .ambient-orb { display: none !important; }
+    header { background: #f3f0e8 !important; backdrop-filter: none !important; }
+    article { border-radius: 5px !important; box-shadow: none !important; }
+    article .rounded-2xl, article .rounded-3xl { border-radius: 4px !important; }
+    .shadow-2xl, .shadow-xl, .shadow-lg, .shadow-md, .shadow-sm { box-shadow: none !important; }
+    .reveal-spread { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .wax-seal { animation: none !important; }
+    .vinyl-spin { animation-duration: 18s !important; }
+    .paper-texture .rounded-full { }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+
   </style>
 </head>
 <body class="paper-texture min-h-screen flex flex-col relative">
@@ -185,7 +202,7 @@
             Ishita &amp; Rishabh
           </div>
           <div class="text-[10px] uppercase tracking-[0.2em] text-matcha font-semibold hidden sm:block">
-            The Matcha &amp; Black Edition
+            A collection of notes
           </div>
         </div>
       </a>
@@ -234,11 +251,11 @@
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian text-goldLight text-[11px] uppercase tracking-[0.24em] font-semibold mb-6">
         <span>Issue No. 01</span>
         <span class="text-gold/50">•</span>
-        <span>The Matcha &amp; Black Edition</span>
+        <span>A collection of notes</span>
       </div>
 
       <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-obsidian leading-[1.04]">
-        A Celebration <span class="italic font-medium text-matcha">in Notes</span>
+        For Ishita <span class="italic font-medium text-matcha">&amp; Rishabh</span>
       </h1>
 
       <p class="font-serif italic text-xl sm:text-2xl text-obsidian/75 mt-3">
@@ -246,13 +263,13 @@
       </p>
 
       <p class="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-obsidian/65 leading-relaxed">
-        An interactive keepsake magazine woven from inside jokes, nasal vocals, champagne chaos, gold-medal dictionary definitions, and a girl in black with matcha in hand.
+        A few notes, stories and wishes from the people who know them best.
       </p>
 
       <!-- Live IST Countdown -->
       <div class="mt-8 inline-flex flex-col items-center">
         <span id="countdown-label" class="text-[11px] uppercase tracking-[0.22em] text-terracotta font-semibold mb-3">
-          Live Countdown to 23rd Dec 2026 (IST)
+          Counting down to 23 December
         </span>
         <div class="grid grid-cols-4 gap-2 sm:gap-3.5">
           <div class="bg-obsidian text-ivory border border-gold/40 rounded-2xl px-3.5 py-3 sm:px-6 sm:py-4 min-w-[70px] sm:min-w-[94px]">
