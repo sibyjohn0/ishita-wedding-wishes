@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishita &amp; Rishabh — A Celebration in Notes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#111211',
+            ivory: '#F6F3EC',
+            cream: '#EDE7DA',
+            matcha: '#5D735A',
+            matchaLight: '#7D967A',
+            matchaPale: '#E3EAE1',
+            gold: '#C5A059',
+            goldLight: '#DFC58B',
+            blush: '#C89B8B',
+            terracotta: '#9E5B46',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #F6F3EC;
+      color: #111211;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Editorial ambient background */
+    .paper-texture {
+      background-image:
+        radial-gradient(circle at 15% 8%, rgba(93, 115, 90, 0.12), transparent 34%),
+        radial-gradient(circle at 86% 12%, rgba(197, 160, 89, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(200, 155, 139, 0.12), transparent 44%);
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* Floating subtle ambient petals/sparkles */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.4;
+      animation: floatDrift 14s ease-in-out infinite;
+    }
+
+    @keyframes floatDrift {
+      0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+      50% { transform: translateY(-22px) translateX(12px) rotate(18deg); }
+    }
+
+    /* Alpi: Vinyl spin + Soundwave equalizer */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinSlow 6s linear infinite;
+    }
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    .eq-bar {
+      width: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(to top, #5D735A, #C5A059);
+      height: 8px;
+      transition: height 0.2s ease;
+    }
+    .eq-playing .eq-bar {
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+    .eq-playing .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-playing .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-playing .eq-bar:nth-child(4) { animation-delay: 0.45s; }
+    .eq-playing .eq-bar:nth-child(5) { animation-delay: 0.2s; }
+    .eq-playing .eq-bar:nth-child(6) { animation-delay: 0.55s; }
+    .eq-playing .eq-bar:nth-child(7) { animation-delay: 0.1s; }
+    .eq-playing .eq-bar:nth-child(8) { animation-delay: 0.35s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 8px; }
+      50% { height: 34px; }
+    }
+
+    /* Neha: Champagne bubbles */
+    .bubble {
+      position: absolute;
+      bottom: -10px;
+      border-radius: 9999px;
+      background: rgba(197, 160, 89, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      animation: riseBubble 4.5s ease-in infinite;
+    }
+    @keyframes riseBubble {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.85; }
+      100% { transform: translateY(-220px) scale(1.2); opacity: 0; }
+    }
+
+    /* Chandana: Gold medal gleam */
+    @keyframes medalGleam {
+      0%, 100% { transform: translateY(0) rotate(-3deg); box-shadow: 0 12px 24px -8px rgba(197, 160, 89, 0.45); }
+      50% { transform: translateY(-6px) rotate(3deg); box-shadow: 0 18px 34px -8px rgba(197, 160, 89, 0.65); }
+    }
+    .medal-float-1 { animation: medalGleam 4.2s ease-in-out infinite; }
+    .medal-float-2 { animation: medalGleam 4.2s ease-in-out infinite 0.7s; }
+
+    /* Rosh: Wax seal subtle pulse */
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(158, 91, 70, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(158, 91, 70, 0); }
+    }
+    .wax-seal { animation: sealPulse 2.8s ease-in-out infinite; }
+
+    /* Scroll reveal */
+    .reveal-spread {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-spread.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="paper-texture min-h-screen flex flex-col relative">
+  <!-- Ambient Floating Orbs -->
+  <div class="ambient-orb w-2.5 h-2.5 bg-gold top-[22%] left-[6%]" aria-hidden="true"></div>
+  <div class="ambient-orb w-2 h-2 bg-matcha top-[40%] right-[8%]" style="animation-delay: 2s" aria-hidden="true"></div>
+  <div class="ambient-orb w-3 h-3 bg-blush top-[72%] left-[12%]" style="animation-delay: 4s" aria-hidden="true"></div>
+  <div class="ambient-orb w-2 h-2 bg-gold top-[60%] right-[14%]" style="animation-delay: 6s" aria-hidden="true"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[95] hidden px-5 py-3 rounded-full bg-obsidian text-ivory text-xs sm:text-sm font-medium shadow-2xl border border-gold/40 items-center gap-2.5">
+    <span id="toast-icon">✦</span>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- Top Editorial Header -->
+  <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-obsidian/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-obsidian text-gold border border-gold/40 font-display text-sm font-semibold">
+          I&amp;R
+        </span>
+        <div class="truncate">
+          <div class="font-display text-base sm:text-lg font-semibold leading-tight text-obsidian truncate">
+            Ishita &amp; Rishabh
+          </div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-matcha font-semibold hidden sm:block">
+            The Matcha &amp; Black Edition
+          </div>
+        </div>
+      </a>
+
+      <!-- Mode Switcher & Actions -->
+      <div class="flex items-center gap-2">
+        <div class="hidden md:inline-flex items-center p-1 rounded-full bg-cream border border-obsidian/10">
+          <button
+            id="mode-editorial-btn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-obsidian text-ivory transition cursor-pointer"
+          >
+            Editorial Spreads
+          </button>
+          <button
+            id="mode-slideshow-btn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-obsidian/70 hover:text-obsidian transition cursor-pointer"
+          >
+            Reception Slideshow
+          </button>
+        </div>
+
+        <button
+          id="btn-open-slideshow-mobile"
+          type="button"
+          class="md:hidden px-3 py-1.5 rounded-full text-xs font-semibold border border-obsidian/20 bg-white text-obsidian cursor-pointer"
+        >
+          Slideshow
+        </button>
+
+        <button
+          id="btn-add-wish"
+          type="button"
+          class="px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold bg-matcha text-ivory hover:bg-[#495b47] transition shadow-sm cursor-pointer"
+        >
+          + Add a Wish
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Magazine Masthead & Hero -->
+  <section id="top" class="relative z-10 pt-10 pb-12 sm:pt-16 sm:pb-16 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian text-goldLight text-[11px] uppercase tracking-[0.24em] font-semibold mb-6">
+        <span>Issue No. 01</span>
+        <span class="text-gold/50">•</span>
+        <span>The Matcha &amp; Black Edition</span>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-obsidian leading-[1.04]">
+        A Celebration <span class="italic font-medium text-matcha">in Notes</span>
+      </h1>
+
+      <p class="font-serif italic text-xl sm:text-2xl text-obsidian/75 mt-3">
+        Ishita &amp; Rishabh — 23rd December 2026
+      </p>
+
+      <p class="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-obsidian/65 leading-relaxed">
+        An interactive keepsake magazine woven from inside jokes, nasal vocals, champagne chaos, gold-medal dictionary definitions, and a girl in black with matcha in hand.
+      </p>
+
+      <!-- Live IST Countdown -->
+      <div class="mt-8 inline-flex flex-col items-center">
+        <span id="countdown-label" class="text-[11px] uppercase tracking-[0.22em] text-terracotta font-semibold mb-3">
+          Live Countdown to 23rd Dec 2026 (IST)
+        </span>
+        <div class="grid grid-cols-4 gap-2 sm:gap-3.5">
+          <div class="bg-obsidian text-ivory border border-gold/40 rounded-2xl px-3.5 py-3 sm:px-6 sm:py-4 min-w-[70px] sm:min-w-[94px]">
+            <div id="cd-days" class="font-display text-2xl sm:text-4xl font-semibold text-goldLight">00</div>
+            <div class="text-[10px] uppercase tracking-widest text-ivory/65 mt-0.5">Days</div>
+          </div>
+          <div class="bg-obsidian text-ivory border border-gold/40 rounded-2xl px-3.5 py-3 sm:px-6 sm:py-4 min-w-[70px] sm:min-w-[94px]">
+            <div id="cd-hours" class="font-display text-2xl sm:text-4xl font-semibold text-goldLight">00</div>
+            <div class="text-[10px] uppercase tracking-widest text-ivory/65 mt-0.5">Hours</div>
+          </div>
+          <div class="bg-obsidian text-ivory border border-gold/40 rounded-2xl px-3.5 py-3 sm:px-6 sm:py-4 min-w-[70px] sm:min-w-[94px]">
+            <div id="cd-mins" class="font-display text-2xl sm:text-4xl font-semibold text-goldLight">00</div>
+            <div class="text-[10px] uppercase tracking-widest text-ivory/65 mt-0.5">Mins</div>
+          </div>
+          <div class="bg-obsidian text-ivory border border-gold/40 rounded-2xl px-3.5 py-3 sm:px-6 sm:py-4 min-w-[70px] sm:min-w-[94px]">
+            <div id="cd-secs" class="font-display text-2xl sm:text-4xl font-semibold text-matchaLight">00</div>
+            <div class="text-[10px] uppercase tracking-widest text-ivory/65 mt-0.5">Secs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Jump Pills -->
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-2">
+        <a href="#spread-alpi" class="px-4 py-2 rounded-full text-xs font-semibold bg-white border border-obsidian/15 text-obsidian hover:border-gold hover:bg-obsidian hover:text-goldLight transition">
+          01 · Alpi (ONE BKC)
+        </a>
+        <a href="#spread-neha" class="px-4 py-2 rounded-full text-xs font-semibold bg-white border border-obsidian/15 text-obsidian hover:border-gold hover:bg-obsidian hover:text-goldLight transition">
+          02 · Neha (Champagne)
+        </a>
+        <a href="#spread-chandana" class="px-4 py-2 rounded-full text-xs font-semibold bg-white border border-obsidian/15 text-obsidian hover:border-gold hover:bg-obsidian hover:text-goldLight transition">
+          03 · Chandana (Gold Medals)
+        </a>
+        <a href="#spread-ankit" class="px-4 py-2 rounded-full text-xs font-semibold bg-white border border-obsidian/15 text-obsidian hover:border-matcha hover:bg-matcha hover:text-ivory transition">
+          04 · Ankit (Matcha &amp; Noir)
+        </a>
+        <a href="#spread-rosh" class="px-4 py-2 rounded-full text-xs font-semibold bg-cream border border-dashed border-terracotta/60 text-terracotta hover:bg-terracotta hover:text-ivory transition">
+          05 · Reserved for Rosh
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Spreads Container -->
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-20 space-y-10 sm:space-y-14">
+
+    <!-- SPREAD 1: ALPI — THE ONE BKC SOUNDWAVE & TICKET -->
+    <article id="spread-alpi" class="reveal-spread is-visible rounded-[2rem] overflow-hidden bg-obsidian text-ivory border border-gold/30 shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Visual: Vinyl & Soundwave -->
+        <div class="lg:col-span-5 p-6 sm:p-10 bg-[#171917] flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-gold/20">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] uppercase tracking-[0.22em] text-gold font-semibold">Track 01 · Side A</span>
+            <span class="px-2.5 py-1 rounded-full text-[11px] bg-matcha/25 text-matchaPale border border-matcha/40">#iykyk</span>
+          </div>
+
+          <div class="flex items-center gap-5 my-2">
+            <!-- CSS Vinyl Record -->
+            <div id="alpi-vinyl" class="vinyl-spin vinyl-paused relative w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-full bg-[radial-gradient(circle,#262826_0%,#101110_55%,#222422_72%,#101110_100%)] border-2 border-gold/40 flex items-center justify-center shadow-xl">
+              <div class="w-11 h-11 rounded-full bg-gold flex items-center justify-center text-obsidian font-display text-[10px] font-bold tracking-wider">
+                I&amp;R
+              </div>
+            </div>
+
+            <div>
+              <p class="font-serif italic text-lg sm:text-xl text-goldLight leading-snug">
+                “Kisse Ko Daastaan Banaaya Aapne<br />
+                Afsaana Afsaana Afsaana Banaaya Aapne”
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Soundwave Control -->
+          <div class="bg-black/40 border border-white/10 rounded-2xl p-4">
+            <div id="alpi-eq" class="flex items-end justify-center gap-2 h-10 mb-3" aria-hidden="true">
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+            </div>
+            <button
+              id="btn-play-nasal"
+              type="button"
+              class="w-full py-2.5 rounded-full bg-gold text-obsidian text-xs sm:text-sm font-semibold hover:bg-goldLight transition cursor-pointer"
+            >
+              Play Nasal Vocals 😌
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Copy: Message + ONE BKC VIP Ticket -->
+        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ivory">Alpi</h2>
+              <span class="text-xs uppercase tracking-[0.2em] text-ivory/50">Creator Partners → Forever</span>
+            </div>
+
+            <p class="font-serif text-xl sm:text-2xl leading-relaxed text-ivory/90">
+              From sharing creator partners to our wedding date, I am sure we will go a long way. I shall strive to sing to you from the core of my nose, something that Rishabh may never be able to master 😌
+            </p>
+            <p class="font-serif text-xl sm:text-2xl leading-relaxed text-ivory/90 mt-4">
+              While you do life with him, I can't wait to do 2027 with you in ONE BKC.
+            </p>
+            <p class="font-serif italic text-xl sm:text-2xl text-goldLight mt-4">
+              Happy wedding day. May this be the beginning of the best of many many many years ahead.
+            </p>
+          </div>
+
+          <!-- Boarding Pass / VIP Pass -->
+          <div class="rounded-2xl bg-ivory text-obsidian p-4 sm:p-5 border-2 border-dashed border-gold flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.22em] text-matcha font-bold">VIP Boarding Pass • Admits Two</div>
+              <div class="font-display text-xl sm:text-2xl font-bold tracking-tight mt-0.5">ONE BKC · 2027</div>
+            </div>
+            <div class="flex items-center gap-4 text-xs border-t sm:border-t-0 sm:border-l border-obsidian/15 pt-3 sm:pt-0 sm:pl-4">
+              <div>
+                <div class="text-[10px] uppercase text-obsidian/50">From</div>
+                <div class="font-semibold">Creator Partners</div>
+              </div>
+              <div class="text-gold font-bold">→</div>
+              <div>
+                <div class="text-[10px] uppercase text-obsidian/50">Date</div>
+                <div class="font-semibold">23 Dec 2026</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- SPREAD 2: NEHA — CHAMPAGNE TOAST & CHAOS CONFETTI -->
+    <article id="spread-neha" class="reveal-spread rounded-[2rem] overflow-hidden bg-white border border-gold/40 shadow-xl relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Copy: Editorial Toast -->
+        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between gap-6 order-2 lg:order-1">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.2em] font-semibold bg-cream text-terracotta">
+                Spread 02 · Cocktail Hour
+              </span>
+              <span class="text-2xl">🥂</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-obsidian mb-4">Neha</h2>
+            <p class="font-serif text-xl sm:text-2xl leading-relaxed text-obsidian/90">
+              Huge congratulations, you both!🥂❤️
+            </p>
+            <p class="font-serif text-xl sm:text-2xl leading-relaxed text-obsidian/90 mt-3">
+              Wishing you a lifetime of togetherness, madness, love, laughter, crazy adventures and all the other chaos that comes with it!!! 😂
+            </p>
+            <p class="font-serif italic text-xl sm:text-2xl text-terracotta mt-3">
+              Here’s to your happily ever after — may it be as fabulous as the wedding! 🥂 ❤️✨
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button
+              id="btn-clink-glasses"
+              type="button"
+              class="px-6 py-3 rounded-full bg-obsidian text-goldLight text-sm font-semibold hover:bg-terracotta hover:text-ivory transition shadow-md cursor-pointer"
+            >
+              Clink Glasses 🥂
+            </button>
+            <span class="text-xs text-obsidian/55">Triggers champagne confetti burst</span>
+          </div>
+        </div>
+
+        <!-- Right Visual: Clinking Glasses Polaroid + Bubbles -->
+        <div class="lg:col-span-5 relative min-h-[260px] bg-gradient-to-br from-[#F9F3E6] via-[#EFE5D1] to-[#E5D4B7] p-6 sm:p-10 flex items-center justify-center overflow-hidden order-1 lg:order-2">
+          <!-- Floating CSS bubbles -->
+          <div class="bubble w-3 h-3 left-[18%]" style="animation-delay: 0s"></div>
+          <div class="bubble w-4 h-4 left-[36%]" style="animation-delay: 1.2s"></div>
+          <div class="bubble w-2.5 h-2.5 left-[55%]" style="animation-delay: 2.3s"></div>
+          <div class="bubble w-3.5 h-3.5 left-[72%]" style="animation-delay: 0.7s"></div>
+          <div class="bubble w-2 h-2 left-[84%]" style="animation-delay: 3s"></div>
+
+          <!-- Polaroid Card -->
+          <div class="relative z-10 bg-white p-4 pb-6 rounded-xl shadow-2xl border border-obsidian/10 rotate-2 hover:rotate-0 transition duration-300 w-full max-w-[260px] text-center">
+            <div class="bg-cream rounded-lg py-8 px-4 flex flex-col items-center justify-center gap-3 border border-gold/30">
+              <svg class="w-24 h-24 text-gold" viewBox="0 0 120 120" fill="none">
+                <path d="M35 28 L52 62 L40 68 L23 34 Z" fill="#DFC58B" fill-opacity="0.55" stroke="#111211" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M85 28 L68 62 L80 68 L97 34 Z" fill="#DFC58B" fill-opacity="0.55" stroke="#111211" stroke-width="2" stroke-linejoin="round"/>
+                <line x1="46" y1="65" x2="36" y2="92" stroke="#111211" stroke-width="2.2"/>
+                <line x1="28" y1="92" x2="44" y2="92" stroke="#111211" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="74" y1="65" x2="84" y2="92" stroke="#111211" stroke-width="2.2"/>
+                <line x1="76" y1="92" x2="92" y2="92" stroke="#111211" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M60 12 L60 22 M52 16 L56 22 M68 16 L64 22" stroke="#C5A059" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-obsidian/70">Cheers to the Chaos</div>
+            </div>
+            <div class="font-serif italic text-lg text-obsidian mt-3">Fabulous Forever · Est. 2026</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- SPREAD 3: CHANDANA — THE GOLD MEDAL DICTIONARY ENTRY -->
+    <article id="spread-chandana" class="reveal-spread rounded-[2rem] overflow-hidden bg-[#FBF8F1] border-2 border-gold/50 shadow-xl relative">
+      <div class="p-6 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Dictionary Entry Box -->
+          <div class="lg:col-span-7 bg-white border border-obsidian/20 rounded-2xl p-6 sm:p-8 shadow-sm relative">
+            <div class="flex items-center justify-between border-b-2 border-obsidian pb-3 mb-5">
+              <span class="font-serif text-sm uppercase tracking-[0.2em] text-obsidian/70">Webster’s Editorial Edition</span>
+              <span class="font-serif italic text-xs text-obsidian/55">p. 2026</span>
+            </div>
+
+            <div class="mb-4">
+              <h3 class="font-display text-4xl sm:text-5xl font-bold text-obsidian">wedding</h3>
+              <p class="text-sm text-obsidian/60 mt-1 font-serif italic">/ˈwɛdɪŋ/ • noun</p>
+            </div>
+
+            <ol class="space-y-2.5 text-sm sm:text-base text-obsidian/80 font-serif leading-relaxed list-decimal list-inside mb-6">
+              <li><em>“The fusing of two metals with a hot torch.”</em></li>
+              <li><strong>Revised for Ishita &amp; Rishabh:</strong> Two medals. <span class="text-gold font-semibold">Gold medals.</span> 🥇🥇</li>
+            </ol>
+
+            <div class="pt-5 border-t border-obsidian/15">
+              <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-matcha mb-2">Note from Chandana</p>
+              <p class="font-serif text-xl sm:text-2xl leading-relaxed text-obsidian/90">
+                Wishing you loads of love, joy, sunshine, happiness, warmth, and best music around you as you enter your married life! Keep shining always 🙌
+              </p>
+              <p class="font-serif text-xl sm:text-2xl leading-relaxed text-obsidian/90 mt-3">
+                Also my two original cents on marriage: Webster’s dictionary defines wedding as 'the fusing of two metals with a hot torch.' Well, you know something? I think you guys are two medals. Gold medals. 🥇🥇
+              </p>
+            </div>
+          </div>
+
+          <!-- Animated Gold Medals Visual -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center text-center p-6 rounded-3xl bg-[radial-gradient(circle,rgba(197,160,89,0.22)_0%,transparent_70%)]">
+            <div class="flex items-center justify-center gap-5 mb-5">
+              <div class="medal-float-1 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-[#F3DC9B] via-[#C5A059] to-[#8F6B24] border-4 border-ivory flex flex-col items-center justify-center text-obsidian">
+                <span class="text-2xl">🥇</span>
+                <span class="font-display text-xs font-bold uppercase tracking-wider mt-0.5">Ishita</span>
+              </div>
+              <div class="medal-float-2 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-[#F3DC9B] via-[#C5A059] to-[#8F6B24] border-4 border-ivory flex flex-col items-center justify-center text-obsidian">
+                <span class="text-2xl">🥇</span>
+                <span class="font-display text-xs font-bold uppercase tracking-wider mt-0.5">Rishabh</span>
+              </div>
+            </div>
+            <div class="font-display text-xl font-semibold text-obsidian">Music · Sunshine · Warmth</div>
+            <div class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold mt-1">Keep Shining Always</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- SPREAD 4: ANKIT — THE MATCHA & NOIR EDITORIAL COVER -->
+    <article id="spread-ankit" class="reveal-spread rounded-[2rem] overflow-hidden bg-[#111211] text-ivory border-2 border-gold/50 shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Vogue-Style Cover Visual -->
+        <div class="lg:col-span-5 relative p-6 sm:p-10 bg-gradient-to-b from-[#1A2119] via-[#111211] to-[#111211] border-b lg:border-b-0 lg:border-r border-gold/30 flex flex-col items-center justify-between min-h-[340px]">
+          <div class="w-full text-center border-b border-gold/40 pb-3">
+            <div class="font-display tracking-[0.28em] text-3xl sm:text-4xl font-bold text-ivory">VOGUE</div>
+            <div class="text-[10px] uppercase tracking-[0.3em] text-matchaLight mt-1">Wedding Collector’s Issue</div>
+          </div>
+
+          <!-- Minimalist CSS/SVG Iced Matcha Cup -->
+          <div class="my-6 flex flex-col items-center">
+            <svg class="w-36 h-44" viewBox="0 0 140 180" fill="none">
+              <!-- Straw -->
+              <path d="M84 12 L74 62" stroke="#C5A059" stroke-width="5" stroke-linecap="round"/>
+              <!-- Lid -->
+              <path d="M36 56 Q70 36 104 56 Z" fill="#F6F3EC" fill-opacity="0.18" stroke="#C5A059" stroke-width="2"/>
+              <!-- Cup body -->
+              <path d="M38 58 L46 154 C46.5 160 51 164 57 164 L83 164 C89 164 93.5 160 94 154 L102 58 Z" fill="#F6F3EC" fill-opacity="0.92" stroke="#C5A059" stroke-width="2"/>
+              <!-- Matcha layer -->
+              <path d="M41 88 L46 154 C46.5 160 51 164 57 164 L83 164 C89 164 93.5 160 94 154 L99 88 Z" fill="#5D735A"/>
+              <!-- Swirl highlight -->
+              <path d="M42 96 Q70 112 98 96" stroke="#7D967A" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+              <!-- Ice cubes -->
+              <rect x="52" y="96" width="16" height="16" rx="4" transform="rotate(-12 52 96)" fill="#F6F3EC" fill-opacity="0.45"/>
+              <rect x="72" y="112" width="14" height="14" rx="3" transform="rotate(14 72 112)" fill="#F6F3EC" fill-opacity="0.4"/>
+            </svg>
+            <div class="text-[11px] uppercase tracking-[0.22em] text-goldLight font-semibold mt-1">
+              Girl in Black · Matcha in Hand
+            </div>
+          </div>
+
+          <div class="w-full flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-ivory/50 pt-3 border-t border-gold/25">
+            <span>Dec 23, 2026</span>
+            <span>Impeccable Taste</span>
+          </div>
+        </div>
+
+        <!-- Right Copy -->
+        <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center">
+          <span class="inline-block w-fit px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.2em] font-semibold bg-matcha/30 text-matchaPale border border-matcha/50 mb-4">
+            Cover Story · By Ankit
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ivory mb-5">Ankit</h2>
+          <p class="font-serif text-xl sm:text-2xl leading-relaxed text-ivory/90">
+            To our favourite girl in black, matcha in hand, and impeccable taste in everything! 🖤🍵
+          </p>
+          <p class="font-serif text-xl sm:text-2xl leading-relaxed text-ivory/90 mt-4">
+            From having an eye for fashion to finding your forever person in your childhood best friend, you’ve clearly got great taste! Wishing you both a lifetime of love, laughter and happily ever after. Stay fabulous, always! ❤️
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- SPREAD 5: ROSH — RESERVED ENVELOPE (DYNAMIC VIA LOCALSTORAGE) -->
+    <section id="spread-rosh" class="reveal-spread"></section>
+
+    <!-- EXTRA COMMUNITY WISHES -->
+    <section id="extra-wishes-section" class="hidden space-y-6">
+      <div class="flex items-center justify-between border-b border-obsidian/15 pb-3">
+        <h3 class="font-display text-2xl font-semibold text-obsidian">More Notes from Friends</h3>
+        <span class="text-xs uppercase tracking-[0.2em] text-matcha font-semibold">Saved locally</span>
+      </div>
+      <div id="extra-wishes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- Keepsake Data Controls -->
+    <section class="rounded-3xl bg-cream/80 border border-obsidian/10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="text-xs uppercase tracking-[0.2em] font-semibold text-obsidian">Keepsake Tools</div>
+        <p class="text-xs sm:text-sm text-obsidian/65 mt-0.5">
+          Export wishes to update your static site on GitHub Pages, Netlify, or Vercel.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-copy-json" type="button" class="px-4 py-2 rounded-full text-xs font-semibold bg-white border border-obsidian/20 text-obsidian hover:border-gold transition cursor-pointer">
+          Copy Shareable JSON
+        </button>
+        <button id="btn-export-json" type="button" class="px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-ivory hover:bg-matcha transition cursor-pointer">
+          Export Wishes JSON
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-obsidian/10 bg-obsidian text-ivory/75 py-8 px-4 text-center text-xs sm:text-sm">
+    <p class="font-display text-lg text-goldLight mb-1">Ishita &amp; Rishabh — A Celebration in Notes</p>
+    <p>23rd December 2026 • The Matcha &amp; Black Edition</p>
+  </footer>
+
+  <!-- Modal: Fill Rosh / Add New Wish -->
+  <div id="wish-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/70 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="bg-ivory border border-gold/50 rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl relative">
+      <button id="btn-close-modal" type="button" aria-label="Close" class="absolute top-5 right-5 h-9 w-9 rounded-full bg-cream text-obsidian hover:bg-gold/30 flex items-center justify-center font-bold cursor-pointer">
+        ✕
+      </button>
+      <p class="text-[11px] uppercase tracking-[0.22em] text-matcha font-semibold mb-1">Guestbook Note</p>
+      <h2 id="modal-title" class="font-display text-3xl font-semibold text-obsidian mb-5">Add a Wish</h2>
+
+      <form id="wish-form" class="space-y-4">
+        <input type="hidden" id="form-slot-type" value="extra" />
+        <div>
+          <label for="form-name" class="block text-xs uppercase tracking-wider font-semibold text-obsidian/70 mb-1.5">Name *</label>
+          <input id="form-name" type="text" required maxlength="60" placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-white border border-obsidian/20 focus:outline-none focus:border-matcha text-sm" />
+        </div>
+        <div>
+          <label for="form-message" class="block text-xs uppercase tracking-wider font-semibold text-obsidian/70 mb-1.5">Your Note *</label>
+          <textarea id="form-message" rows="5" required maxlength="1000" placeholder="Write your wish for Ishita & Rishabh..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-obsidian/20 focus:outline-none focus:border-matcha text-sm resize-none"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button id="btn-cancel-modal" type="button" class="px-4 py-2.5 text-sm font-medium text-obsidian/65 hover:text-obsidian cursor-pointer">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-obsidian text-goldLight text-sm font-semibold hover:bg-matcha hover:text-ivory transition cursor-pointer">Save Wish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fullscreen Reception Slideshow -->
+  <div id="slideshow-overlay" class="fixed inset-0 z-50 hidden flex-col justify-between p-6 sm:p-12 bg-obsidian text-ivory" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.22em] bg-matcha/30 text-matchaPale border border-matcha/50">
+          Reception Slideshow
+        </span>
+        <span id="slide-counter" class="text-xs sm:text-sm text-goldLight">1 / 4</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-slide-autoplay" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-gold/40 text-ivory hover:bg-white/10 cursor-pointer">
+          Autoplay: ON
+        </button>
+        <button id="btn-slide-exit" type="button" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gold text-obsidian hover:bg-goldLight cursor-pointer">
+          Exit
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-4xl w-full mx-auto text-center my-auto px-2">
+      <div id="slide-tag" class="text-xs uppercase tracking-[0.26em] text-matchaLight font-semibold mb-4"></div>
+      <blockquote id="slide-quote" class="font-serif italic text-2xl sm:text-4xl md:text-5xl leading-snug text-ivory whitespace-pre-line"></blockquote>
+      <p id="slide-author" class="mt-7 font-display text-xl sm:text-2xl text-goldLight"></p>
+    </div>
+
+    <div class="flex items-center justify-center gap-4">
+      <button id="btn-slide-prev" type="button" class="px-5 py-2.5 rounded-full border border-gold/40 text-sm hover:bg-white/10 cursor-pointer">
+        ← Previous
+      </button>
+      <button id="btn-slide-next" type="button" class="px-5 py-2.5 rounded-full bg-matcha text-ivory text-sm font-semibold hover:bg-[#495b47] cursor-pointer">
+        Next →
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ishita_rishabh_editorial_v1';
+      const TARGET_DATE_IST = new Date('2026-12-23T00:00:00+05:30').getTime();
+
+      const CORE_MESSAGES = [
+        {
+          id: 'alpi',
+          name: 'Alpi',
+          tag: 'The ONE BKC Soundwave & Ticket',
+          message:
+            '"Kisse Ko Daastaan Banaaya Aapne\nAfsaana Afsaana Afsaana Banaaya Aapne" #iykyk\n\nFrom sharing creator partners to our wedding date, I am sure we will go a long way. I shall strive to sing to you from the core of my nose, something that Rishabh may never be able to master 😌 While you do life with him, I can\'t wait to do 2027 with you in ONE BKC. Happy wedding day. May this be the beginning of the best of many many many years ahead.',
+        },
+        {
+          id: 'neha',
+          name: 'Neha',
+          tag: 'Champagne Toast & Chaos Confetti',
+          message:
+            'Huge congratulations, you both!🥂❤️ Wishing you a lifetime of togetherness, madness, love, laughter, crazy adventures and all the other chaos that comes with it!!! 😂 Here’s to your happily ever after — may it be as fabulous as the wedding! 🥂 ❤️✨',
+        },
+        {
+          id: 'chandana',
+          name: 'Chandana',
+          tag: 'The Gold Medal Dictionary Entry',
+          message:
+            'Wishing you loads of love, joy, sunshine, happiness, warmth, and best music around you as you enter your married life! Keep shining always 🙌 Also my two original cents on marriage: Webster’s dictionary defines wedding as \'the fusing of two metals with a hot torch.\' Well, you know something? I think you guys are two medals. Gold medals. 🥇🥇',
+        },
+        {
+          id: 'ankit',
+          name: 'Ankit',
+          tag: 'The Matcha & Noir Editorial Cover',
+          message:
+            'To our favourite girl in black, matcha in hand, and impeccable taste in everything! 🖤🍵 From having an eye for fashion to finding your forever person in your childhood best friend, you’ve clearly got great taste! Wishing you both a lifetime of love, laughter and happily ever after. Stay fabulous, always! ❤️',
+        },
+      ];
+
+      let state = { roshMessage: null, extras: [] };
+      let nasalPlaying = false;
+      let slideIndex = 0;
+      let autoplayEnabled = true;
+      let autoplayTimer = null;
+      let toastTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) state = JSON.parse(raw);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      function showToast(msg, icon = '✦') {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-icon').textContent = icon;
+        document.getElementById('toast-text').textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderRoshSpread() {
+        const container = document.getElementById('spread-rosh');
+        if (!state.roshMessage) {
+          container.innerHTML = `
+            <div id="rosh-envelope-trigger" role="button" tabindex="0" class="group rounded-[2rem] border-2 border-dashed border-terracotta/55 bg-cream/75 hover:bg-white p-8 sm:p-12 text-center transition cursor-pointer shadow-sm">
+              <div class="mx-auto w-16 h-16 rounded-full bg-terracotta text-ivory flex items-center justify-center font-display text-2xl font-semibold wax-seal mb-5">
+                R
+              </div>
+              <div class="text-[11px] uppercase tracking-[0.26em] text-terracotta font-semibold mb-2">Spread 05 · Reserved Seat</div>
+              <h2 class="font-display text-3xl sm:text-4xl font-semibold text-obsidian mb-3">Reserved for Rosh</h2>
+              <p class="font-serif italic text-xl text-obsidian/70 max-w-xl mx-auto mb-6">
+                An embossed wax-seal envelope waiting to be opened. Click anywhere on this card to write Rosh’s tribute and publish it to the magazine.
+              </p>
+              <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-obsidian text-goldLight text-xs sm:text-sm font-semibold group-hover:bg-terracotta group-hover:text-ivory transition">
+                Break the Wax Seal &amp; Write 💌
+              </span>
+            </div>
+          `;
+          document.getElementById('rosh-envelope-trigger').addEventListener('click', () => openModal('rosh'));
+        } else {
+          container.innerHTML = `
+            <article class="rounded-[2rem] bg-white border-2 border-gold/50 p-8 sm:p-12 shadow-xl">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <span class="px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.2em] font-semibold bg-cream text-terracotta">
+                  Spread 05 · Opened Envelope
+                </span>
+                <button id="btn-edit-rosh" type="button" class="text-xs font-semibold text-obsidian/60 hover:text-terracotta underline cursor-pointer">
+                  Edit Rosh’s Note
+                </button>
+              </div>
+              <h2 class="font-display text-3xl font-semibold text-obsidian mb-4">Rosh</h2>
+              <p class="font-serif text-xl sm:text-2xl leading-relaxed text-obsidian/90 whitespace-pre-line">${escapeHtml(state.roshMessage)}</p>
+            </article>
+          `;
+          document.getElementById('btn-edit-rosh').addEventListener('click', () => openModal('rosh'));
+        }
+      }
+
+      function renderExtras() {
+        const sec = document.getElementById('extra-wishes-section');
+        const grid = document.getElementById('extra-wishes-grid');
+        if (!state.extras.length) {
+          sec.classList.add('hidden');
+          return;
+        }
+        sec.classList.remove('hidden');
+        grid.innerHTML = state.extras
+          .map(
+            (w) => `
+            <article class="rounded-3xl bg-white border border-obsidian/15 p-6 shadow-sm">
+              <p class="font-serif text-xl leading-relaxed text-obsidian/90 whitespace-pre-line mb-4">${escapeHtml(w.message)}</p>
+              <div class="font-display text-base font-semibold text-matcha">— ${escapeHtml(w.name)}</div>
+            </article>
+          `
+          )
+          .join('');
+      }
+
+      // Modal
+      const wishModal = document.getElementById('wish-modal');
+      const formSlotType = document.getElementById('form-slot-type');
+      const formName = document.getElementById('form-name');
+      const formMessage = document.getElementById('form-message');
+      const modalTitle = document.getElementById('modal-title');
+
+      function openModal(slotType) {
+        formSlotType.value = slotType;
+        if (slotType === 'rosh') {
+          modalTitle.textContent = 'Rosh’s Tribute';
+          formName.value = 'Rosh';
+          formMessage.value = state.roshMessage || '';
+        } else {
+          modalTitle.textContent = 'Add a Wish';
+          formName.value = '';
+          formMessage.value = '';
+        }
+        wishModal.classList.remove('hidden');
+        wishModal.classList.add('flex');
+        formMessage.focus();
+      }
+
+      function closeModal() {
+        wishModal.classList.add('hidden');
+        wishModal.classList.remove('flex');
+      }
+
+      document.getElementById('btn-add-wish').addEventListener('click', () => openModal('extra'));
+      document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+      document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+      wishModal.addEventListener('click', (e) => { if (e.target === wishModal) closeModal(); });
+
+      document.getElementById('wish-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = formName.value.trim();
+        const message = formMessage.value.trim();
+        if (!name || !message) return;
+
+        if (formSlotType.value === 'rosh') {
+          state.roshMessage = message;
+          saveState();
+          renderRoshSpread();
+          closeModal();
+          fireConfetti();
+          showToast('Rosh’s envelope has been opened and published!', '💌');
+        } else {
+          state.extras.unshift({ name, message, createdAt: new Date().toISOString() });
+          saveState();
+          renderExtras();
+          closeModal();
+          fireConfetti();
+          showToast(`Added ${name}’s note to the keepsake.`, '✦');
+        }
+      });
+
+      // Alpi: Soundwave toggle
+      document.getElementById('btn-play-nasal').addEventListener('click', (e) => {
+        nasalPlaying = !nasalPlaying;
+        document.getElementById('alpi-eq').classList.toggle('eq-playing', nasalPlaying);
+        document.getElementById('alpi-vinyl').classList.toggle('vinyl-paused', !nasalPlaying);
+        e.target.textContent = nasalPlaying ? 'Pause Nasal Vocals 🎤' : 'Play Nasal Vocals 😌';
+        if (nasalPlaying) {
+          showToast('Now playing: Alpi — Nasal Vocals (feat. ONE BKC 2027) 😌', '🎵');
+        }
+      });
+
+      // Confetti engine
+      function fireConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#C5A059', '#DFC58B', '#5D735A', '#F6F3EC', '#C89B8B'];
+        const particles = Array.from({ length: 100 }, () => ({
+          x: canvas.width * 0.5 + (Math.random() - 0.5) * 320,
+          y: canvas.height * 0.4,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 11 - 3,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.28,
+          life: 1,
+        }));
+
+        let frame = 0;
+        function tick() {
+          frame++;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.26;
+            p.vx *= 0.99;
+            p.rot += p.vRot;
+            p.life -= 0.011;
+            if (p.life > 0) {
+              alive = true;
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, p.life);
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+              ctx.restore();
+            }
+          }
+          if (alive && frame < 190) requestAnimationFrame(tick);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      document.getElementById('btn-clink-glasses').addEventListener('click', () => {
+        fireConfetti();
+        showToast('Cheers to Ishita & Rishabh! 🥂', '✨');
+      });
+
+      // Countdown
+      function updateCountdown() {
+        const diff = TARGET_DATE_IST - Date.now();
+        const label = document.getElementById('countdown-label');
+        if (diff <= 0) {
+          label.textContent = 'It’s 23rd December 2026 — Happy Wedding Day!';
+          ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach((id) => (document.getElementById(id).textContent = '00'));
+          return;
+        }
+        document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+
+      // Slideshow
+      function getAllSlides() {
+        const list = [...CORE_MESSAGES];
+        if (state.roshMessage) {
+          list.push({ id: 'rosh', name: 'Rosh', tag: 'Opened Envelope', message: state.roshMessage });
+        }
+        state.extras.forEach((w) => list.push({ name: w.name, tag: 'Friend Tribute', message: w.message }));
+        return list;
+      }
+
+      function renderSlide() {
+        const slides = getAllSlides();
+        slideIndex = ((slideIndex % slides.length) + slides.length) % slides.length;
+        const s = slides[slideIndex];
+        document.getElementById('slide-counter').textContent = `${slideIndex + 1} / ${slides.length}`;
+        document.getElementById('slide-tag').textContent = s.tag;
+        document.getElementById('slide-quote').textContent = s.message;
+        document.getElementById('slide-author').textContent = `— ${s.name}`;
+      }
+
+      function openSlideshow() {
+        slideIndex = 0;
+        renderSlide();
+        document.getElementById('slideshow-overlay').classList.remove('hidden');
+        document.getElementById('slideshow-overlay').classList.add('flex');
+        startAutoplay();
+      }
+
+      function closeSlideshow() {
+        stopAutoplay();
+        document.getElementById('slideshow-overlay').classList.add('hidden');
+        document.getElementById('slideshow-overlay').classList.remove('flex');
+      }
+
+      function startAutoplay() {
+        stopAutoplay();
+        if (!autoplayEnabled) return;
+        autoplayTimer = setInterval(() => {
+          slideIndex += 1;
+          renderSlide();
+        }, 6500);
+      }
+
+      function stopAutoplay() {
+        if (autoplayTimer) {
+          clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+      }
+
+      document.getElementById('mode-slideshow-btn').addEventListener('click', openSlideshow);
+      document.getElementById('btn-open-slideshow-mobile').addEventListener('click', openSlideshow);
+      document.getElementById('btn-slide-exit').addEventListener('click', closeSlideshow);
+      document.getElementById('btn-slide-prev').addEventListener('click', () => { slideIndex--; renderSlide(); startAutoplay(); });
+      document.getElementById('btn-slide-next').addEventListener('click', () => { slideIndex++; renderSlide(); startAutoplay(); });
+      document.getElementById('btn-slide-autoplay').addEventListener('click', (e) => {
+        autoplayEnabled = !autoplayEnabled;
+        e.target.textContent = `Autoplay: ${autoplayEnabled ? 'ON' : 'OFF'}`;
+        if (autoplayEnabled) startAutoplay(); else stopAutoplay();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (document.getElementById('slideshow-overlay').classList.contains('hidden')) return;
+        if (e.key === 'ArrowRight') { slideIndex++; renderSlide(); startAutoplay(); }
+        if (e.key === 'ArrowLeft') { slideIndex--; renderSlide(); startAutoplay(); }
+        if (e.key === 'Escape') closeSlideshow();
+      });
+
+      // JSON export/copy
+      function getExportPayload() {
+        return JSON.stringify({ core: CORE_MESSAGES, rosh: state.roshMessage, extras: state.extras }, null, 2);
+      }
+
+      document.getElementById('btn-copy-json').addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = getExportPayload();
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copied shareable JSON to clipboard!', '📋');
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([getExportPayload()], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ishita-rishabh-notes-2026.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported ishita-rishabh-notes-2026.json', '↓');
+      });
+
+      // Scroll reveal observer
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add('is-visible');
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal-spread').forEach((el) => observer.observe(el));
+
+      // Init
+      loadState();
+      renderRoshSpread();
+      renderExtras();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
