@@ -639,7 +639,7 @@
     <section id="extra-wishes-section" class="hidden space-y-6">
       <div class="flex items-center justify-between border-b border-obsidian/15 pb-3">
         <h3 class="font-display text-2xl font-semibold text-obsidian">More Notes from Friends</h3>
-        <span class="text-xs uppercase tracking-[0.2em] text-matcha font-semibold">Saved locally</span>
+        <span class="text-xs uppercase tracking-[0.2em] text-matcha font-semibold">Leave a note</span>
       </div>
       <div id="extra-wishes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>
@@ -860,21 +860,25 @@
       function renderExtras() {
         const sec = document.getElementById('extra-wishes-section');
         const grid = document.getElementById('extra-wishes-grid');
-        if (!state.extras.length) {
-          sec.classList.add('hidden');
-          return;
-        }
         sec.classList.remove('hidden');
-        grid.innerHTML = state.extras
-          .map(
-            (w) => `
-            <article class="rounded-3xl bg-white border border-obsidian/15 p-6 shadow-sm">
-              <p class="font-serif text-xl leading-relaxed text-obsidian/90 whitespace-pre-line mb-4">${escapeHtml(w.message)}</p>
-              <div class="font-display text-base font-semibold text-matcha">— ${escapeHtml(w.name)}</div>
-            </article>
-          `
-          )
-          .join('');
+        const wishes = state.extras.map((w) => `
+          <article class="rounded-3xl bg-white border border-obsidian/15 p-6 shadow-sm">
+            <p class="font-serif text-xl leading-relaxed text-obsidian/90 whitespace-pre-line mb-4">${escapeHtml(w.message)}</p>
+            <div class="font-display text-base font-semibold text-matcha">— ${escapeHtml(w.name)}</div>
+          </article>
+        `).join('');
+        const remaining = Math.max(0, 5 - state.extras.length);
+        const placeholders = Array.from({ length: remaining }, (_, i) => `
+          <button type="button" class="guestbook-placeholder text-left rounded-3xl border border-dashed border-obsidian/25 bg-white/60 p-6 min-h-[150px] hover:bg-white hover:border-matcha transition cursor-pointer" aria-label="Add your wedding wish">
+            <span class="block text-[10px] uppercase tracking-[0.2em] text-obsidian/45 mb-3">A note from a friend</span>
+            <span class="block font-serif italic text-xl text-obsidian/55 mb-3">Your words go here.</span>
+            <span class="inline-flex items-center gap-2 text-xs font-semibold text-matcha">+ Leave a wish</span>
+          </button>
+        `).join('');
+        grid.innerHTML = wishes + placeholders;
+        grid.querySelectorAll('.guestbook-placeholder').forEach((button) => {
+          button.addEventListener('click', () => openModal('extra'));
+        });
       }
 
       // Modal
