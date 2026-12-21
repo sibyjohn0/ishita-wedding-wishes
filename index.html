@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An interactive wedding keepsake celebrating Ishita & Rishabh on 23 December 2026." />
+  <meta name="theme-color" content="#F6F3EC" />
   <title>Ishita &amp; Rishabh — A Celebration in Notes</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -753,7 +755,14 @@
               </span>
             </div>
           `;
-          document.getElementById('rosh-envelope-trigger').addEventListener('click', () => openModal('rosh'));
+          const envelope = document.getElementById('rosh-envelope-trigger');
+          envelope.addEventListener('click', () => openModal('rosh'));
+          envelope.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              openModal('rosh');
+            }
+          });
         } else {
           container.innerHTML = `
             <article class="rounded-[2rem] bg-white border-2 border-gold/50 p-8 sm:p-12 shadow-xl">
@@ -988,7 +997,6 @@
         e.target.textContent = `Autoplay: ${autoplayEnabled ? 'ON' : 'OFF'}`;
         if (autoplayEnabled) startAutoplay(); else stopAutoplay();
       });
-
       document.addEventListener('keydown', (e) => {
         if (document.getElementById('slideshow-overlay').classList.contains('hidden')) return;
         if (e.key === 'ArrowRight') { slideIndex++; renderSlide(); startAutoplay(); }
