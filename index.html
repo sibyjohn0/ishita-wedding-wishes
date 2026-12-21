@@ -680,6 +680,7 @@
 
       <form id="wish-form" class="space-y-4">
         <input type="hidden" id="form-slot-type" value="extra" />
+        <input type="hidden" id="form-edit-index" value="" />
         <div>
           <label for="form-name" class="block text-xs uppercase tracking-wider font-semibold text-obsidian/70 mb-1.5">Name *</label>
           <input id="form-name" type="text" required maxlength="60" placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-white border border-obsidian/20 focus:outline-none focus:border-matcha text-sm" />
@@ -861,10 +862,20 @@
         const sec = document.getElementById('extra-wishes-section');
         const grid = document.getElementById('extra-wishes-grid');
         sec.classList.remove('hidden');
-        const wishes = state.extras.map((w) => `
-          <article class="rounded-3xl bg-white border border-obsidian/15 p-6 shadow-sm">
-            <p class="font-serif text-xl leading-relaxed text-obsidian/90 whitespace-pre-line mb-4">${escapeHtml(w.message)}</p>
-            <div class="font-display text-base font-semibold text-matcha">— ${escapeHtml(w.name)}</div>
+        const wishes = state.extras.map((w, index) => `
+          <article class="relative overflow-hidden rounded-2xl bg-white border border-obsidian/15 p-6 sm:p-7">
+            <div class="absolute top-0 right-0 w-20 h-20 opacity-[0.08] pointer-events-none" aria-hidden="true">
+              <svg viewBox="0 0 80 80" fill="none" class="w-full h-full"><path d="M80 0C80 44 44 80 0 80C0 36 36 0 80 0Z" fill="#5D735A"/></svg>
+            </div>
+            <div class="flex items-center gap-2 text-gold mb-4" aria-hidden="true"><span>✳</span><span class="h-px w-10 bg-gold/50"></span><span class="text-[9px] uppercase tracking-[0.22em] text-obsidian/40">A wedding note</span></div>
+            <p class="relative font-serif text-xl leading-relaxed text-obsidian/90 whitespace-pre-line mb-5">${escapeHtml(w.message)}</p>
+            <div class="flex items-end justify-between gap-3 border-t border-obsidian/10 pt-4">
+              <div class="font-display text-base font-semibold text-matcha">— ${escapeHtml(w.name)}</div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-edit-wish="${index}" class="inline-flex items-center gap-1.5 rounded-full border border-obsidian/15 px-3 py-1.5 text-[11px] font-semibold text-obsidian/70 hover:border-matcha hover:text-matcha transition" aria-label="Edit ${escapeHtml(w.name)}'s note"><span aria-hidden="true">✎</span> Edit</button>
+                <button type="button" data-delete-wish="${index}" class="inline-flex items-center gap-1.5 rounded-full border border-terracotta/20 px-3 py-1.5 text-[11px] font-semibold text-terracotta hover:bg-terracotta hover:text-white transition" aria-label="Delete ${escapeHtml(w.name)}'s note"><span aria-hidden="true">×</span> Delete</button>
+              </div>
+            </div>
           </article>
         `).join('');
         const remaining = Math.max(0, 5 - state.extras.length);
@@ -879,6 +890,20 @@
         grid.querySelectorAll('.guestbook-placeholder').forEach((button) => {
           button.addEventListener('click', () => openModal('extra'));
         });
+        grid.querySelectorAll('[data-edit-wish]').forEach((button) => {
+          button.addEventListener('click', () => openModal('extra-edit', Number(button.dataset.editWish)));
+        });
+        grid.querySelectorAll('[data-delete-wish]').forEach((button) => {
+          button.addEventListener('click', () => {
+            const index = Number(button.dataset.deleteWish);
+            const wish = state.extras[index];
+            if (!wish || !window.confirm(`Delete ${wish.name}'s note? This cannot be undone on this device.`)) return;
+            state.extras.splice(index, 1);
+            saveState();
+            renderExtras();
+            showToast(`${wish.name}'s note was deleted.`, '×');
+          });
+        });
       }
 
       // Modal
@@ -886,14 +911,20 @@
       const formSlotType = document.getElementById('form-slot-type');
       const formName = document.getElementById('form-name');
       const formMessage = document.getElementById('form-message');
+      const formEditIndex = document.getElementById('form-edit-index');
       const modalTitle = document.getElementById('modal-title');
 
-      function openModal(slotType) {
+      function openModal(slotType, editIndex = null) {
         formSlotType.value = slotType;
+        formEditIndex.value = editIndex === null ? '' : String(editIndex);
         if (slotType === 'rosh') {
           modalTitle.textContent = 'Rosh’s Tribute';
           formName.value = 'Rosh';
           formMessage.value = state.roshMessage || '';
+        } else if (slotType === 'extra-edit' && state.extras[editIndex]) {
+          modalTitle.textContent = 'Edit Your Wish';
+          formName.value = state.extras[editIndex].name;
+          formMessage.value = state.extras[editIndex].message;
         } else {
           modalTitle.textContent = 'Add a Wish';
           formName.value = '';
@@ -927,6 +958,14 @@
           closeModal();
           fireConfetti();
           showToast('Rosh’s envelope has been opened and published!', '💌');
+        } else if (formSlotType.value === 'extra-edit') {
+          const index = Number(formEditIndex.value);
+          if (!Number.isInteger(index) || !state.extras[index]) return;
+          state.extras[index] = { ...state.extras[index], name, message, updatedAt: new Date().toISOString() };
+          saveState();
+          renderExtras();
+          closeModal();
+          showToast(`Updated ${name}’s note.`, '✎');
         } else {
           state.extras.unshift({ name, message, createdAt: new Date().toISOString() });
           saveState();
